@@ -467,3 +467,9 @@ main{overflow-x:clip}
 .lb img{max-width:92vw;max-height:88vh;border-radius:8px}
 .lb button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:999px;width:48px;height:48px;font-size:26px;cursor:pointer}
 .lb .lb-x{top:16px;right:16px}.lb .lb-p{left:16px;top:50%}.lb .lb-n{right:16px;top:50%}
+.seo-text{max-width:820px}
+.seo-text p,.seo-text li{font-size:17px;line-height:1.65;color:var(--ink)}
+.seo-text p{margin:0 0 14px}
+.seo-text h3{font-size:20px;font-weight:800;margin:22px 0 8px}
+.seo-text ul{padding-left:22px;margin:0 0 14px}.seo-text li{margin-bottom:8px}
+.seo-text a{color:var(--accent);font-weight:700}
