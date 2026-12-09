@@ -135,7 +135,7 @@ def footer():
     return f'''<footer class="site-footer"><div class="wrap foot-row">
   <img src="{img("logo_white")}" alt="АСЯ NOVA" style="height:60px;width:auto">
   <div style="display:flex;gap:10px;flex-wrap:wrap">{"".join(pl(*s) for s in SOC)}</div>
-  <span style="font-size:14px;color:var(--bar-muted)">© 2026 АСЯ NOVA · <a href="/pesni-dlya-konkursov/">Песни для конкурсов и минусовки</a> · <a href="{VK}" target="_blank" rel="noopener">Связаться во ВКонтакте</a></span>
+  <span style="font-size:14px;color:var(--bar-muted)">© 2026 АСЯ NOVA · <a href="/pesni-dlya-konkursov/">Песни для конкурсов и минусовки</a> · <a href="{VK}" target="_blank" rel="noopener">Связаться во ВКонтакте</a><br><span class="partners">Партнёры: <a href="https://opt.expert-bloknot.ru/">Эксперт Блокнот — дневники спортсменов и блокноты тренера оптом</a> · <a href="https://premierum.ru/">ПРЕМЬЕРУМ — продвижение юных артистов</a> · <a href="https://xn----7sbaabxrwm9c.xn--p1ai/">#СказалаДа! — свадебный портал и фестиваль</a></span></span>
 </div></footer>'''
 
 
