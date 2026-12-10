@@ -1,4 +1,16 @@
 // АСЯ NOVA — переключатель темы, карусели, читалка комикса
+/* Отступ для якорей учитывает реальную высоту закреплённой шапки. */
+(function () {
+  var header = document.querySelector('.site-header');
+  if (!header) return;
+  function measure() {
+    document.documentElement.style.setProperty('--site-header-height', Math.ceil(header.getBoundingClientRect().height) + 'px');
+  }
+  measure();
+  if (window.ResizeObserver) new ResizeObserver(measure).observe(header);
+  else window.addEventListener('resize', measure);
+})();
+
 (function () {
   var root = document.documentElement;
   function saved() { try { return localStorage.getItem('theme'); } catch (e) { return null; } }
@@ -291,6 +303,53 @@
   document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('.prod-contacts a'); if (a) goal('collab_contact', { page: location.pathname }); });
   var S = window.SONGS || {};
   var box = null, cur = null;
+  var activeModal = null, returnFocus = null, background = [];
+  function closeModal(modal, restore) {
+    if (!modal) return;
+    modal.hidden = true;
+    if (activeModal !== modal) return;
+    activeModal = null;
+    background.forEach(function (item) {
+      item.el.inert = item.inert;
+      if (item.aria === null) item.el.removeAttribute('aria-hidden');
+      else item.el.setAttribute('aria-hidden', item.aria);
+    });
+    background = [];
+    document.documentElement.classList.remove('dl-lock');
+    var target = returnFocus; returnFocus = null;
+    if (restore !== false && target && target.isConnected) target.focus({ preventScroll: true });
+  }
+  function openModal(modal) {
+    if (activeModal) closeModal(activeModal, false);
+    returnFocus = document.activeElement;
+    activeModal = modal;
+    modal.hidden = false;
+    background = Array.prototype.filter.call(document.body.children, function (el) {
+      return el !== modal && !/^(SCRIPT|STYLE|LINK)$/.test(el.tagName);
+    }).map(function (el) {
+      var state = { el: el, inert: el.inert, aria: el.getAttribute('aria-hidden') };
+      el.inert = true; el.setAttribute('aria-hidden', 'true');
+      return state;
+    });
+    document.documentElement.classList.add('dl-lock');
+    modal.querySelector('.dl-x').focus({ preventScroll: true });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (!activeModal || e.key !== 'Tab') return;
+    var items = Array.prototype.filter.call(activeModal.querySelectorAll('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'), function (el) {
+      return !el.closest('[hidden]') && window.getComputedStyle(el).display !== 'none';
+    });
+    if (!items.length) { e.preventDefault(); return; }
+    var first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && (document.activeElement === first || !activeModal.contains(document.activeElement))) {
+      e.preventDefault(); last.focus();
+    } else if (!e.shiftKey && (document.activeElement === last || !activeModal.contains(document.activeElement))) {
+      e.preventDefault(); first.focus();
+    }
+  });
+  document.addEventListener('focusin', function (e) {
+    if (activeModal && !activeModal.contains(e.target)) activeModal.querySelector('.dl-x').focus({ preventScroll: true });
+  });
   function store(key, val) { try { if (val === undefined) return localStorage.getItem(key); localStorage.setItem(key, val); } catch (e) { return null; } }
   function enc(x) { return encodeURIComponent(x); }
   function build() {
@@ -330,10 +389,9 @@
     box.querySelector('.dl-kind').textContent = kind === 'minus' ? 'Минусовка' : 'Скачать песню';
     box.querySelector('.dl-main').textContent = navigator.share ? 'Поделиться ссылкой' : 'Скопировать ссылку';
     refresh();
-    box.hidden = false; document.documentElement.classList.add('dl-lock');
-    box.querySelector('.dl-x').focus();
+    openModal(box);
   }
-  function hide() { if (box) { box.hidden = true; document.documentElement.classList.remove('dl-lock'); } }
+  function hide() { closeModal(box); }
   function share(net) {
     goal('share', { song: cur.k, net: net });
     var s = S[cur.k], u = s.s || s.u, t = text(s), link;
@@ -370,7 +428,7 @@
     var n = e.target.closest('[data-net]');
     if (n) { share(n.getAttribute('data-net')); return; }
     var g = e.target.closest('.dl-get');
-    if (g && !g.classList.contains('locked')) goal('download', { song: cur.k });
+    if (g && !g.classList.contains('locked')) goal('download', { song: cur.k, file: g.getAttribute('href'), kind: cur.kind });
     if (g && g.classList.contains('locked')) { e.preventDefault(); var l = box.querySelector('.dl-lead'); l.classList.remove('dl-shake'); void l.offsetWidth; l.classList.add('dl-shake'); }
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { hide(); hideM(); } });
@@ -402,6 +460,7 @@
   function minus(k) {
     var s = S[k]; if (!s) return;
     if (!mbox) buildM();
+    mbox.setAttribute('data-song', k);
     msg = 'Здравствуйте, меня интересует минус песни АСЯ NOVA — «' + s.t + '»';
     mbox.querySelector('.dl-cover').src = s.ci || s.c;
     mbox.querySelector('.dl-title').textContent = s.t;
@@ -417,16 +476,15 @@
     mbox.querySelector('.m-label').hidden = !lab;
     mbox.querySelector('.m-label').href = 'mailto:song@uramusic.ru?subject=' + encodeURIComponent('Запрос минусовки: АСЯ NOVA — «' + s.t + '»') + '&body=' + encodeURIComponent(msg);
     mbox.querySelector('.m-hint').hidden = true;
-    mbox.hidden = false; document.documentElement.classList.add('dl-lock');
-    mbox.querySelector('.dl-x').focus();
+    openModal(mbox);
   }
-  function hideM() { if (mbox) { mbox.hidden = true; document.documentElement.classList.remove('dl-lock'); } }
+  function hideM() { closeModal(mbox); }
   document.addEventListener('click', function (e) {
     if (!mbox || mbox.hidden) return;
     if (e.target.closest('[data-m-close]')) { hideM(); return; }
     var b = e.target.closest('.m-btn, .m-msg');
     if (!b) return;
-    goal('minus_contact', { via: (b.className.match(/m-(max|tg|vk|label)/) || [])[1] || 'copy' });
+    goal('minus_contact', { song: mbox.getAttribute('data-song'), via: (b.className.match(/m-(max|tg|vk|label)/) || [])[1] || 'copy' });
     var h = mbox.querySelector('.m-hint');
     copy(msg).then(function () {
       h.textContent = b.classList.contains('m-tg') ? 'Сообщение подставится в чат. На всякий случай мы его скопировали.'
@@ -436,6 +494,31 @@
       h.hidden = false;
     });
     if (b.classList.contains('m-max') && !C.max) e.preventDefault();
+  });
+})();
+
+/* Собственный плеер: событие playing подтверждает начало воспроизведения. */
+(function () {
+  var players = document.querySelectorAll('audio[data-song]');
+  function goal(name, song) {
+    try { if (window.ym) ym(114138090, 'reachGoal', name, { song: song, player: 'site' }); } catch (e) {}
+    try { (window._tmr = window._tmr || []).push({ type: 'reachGoal', id: 3815746, goal: name }); } catch (e) {}
+  }
+  players.forEach(function (audio) {
+    var started = false, ended = false;
+    audio.addEventListener('play', function () {
+      players.forEach(function (other) { if (other !== audio && !other.paused) other.pause(); });
+    });
+    audio.addEventListener('playing', function () {
+      if (!started) { started = true; goal('audio_play', audio.getAttribute('data-song')); }
+    });
+    audio.addEventListener('ended', function () {
+      if (!ended && started) { ended = true; goal('audio_complete', audio.getAttribute('data-song')); }
+    });
+    audio.addEventListener('error', function () {
+      var note = audio.parentElement.querySelector('[data-audio-error]');
+      if (note) note.hidden = false;
+    });
   });
 })();
 

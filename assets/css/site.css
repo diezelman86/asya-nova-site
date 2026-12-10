@@ -1,6 +1,6 @@
 /* АСЯ NOVA — общий стиль сайта. Цвета задаются переменными темы страницы (.t-*) */
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--site-header-height,132px) + 16px)}
 body{margin:0;font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
 a{color:var(--ink)}a:hover{color:var(--accent-text)}
 img{max-width:100%}
@@ -183,6 +183,11 @@ main{overflow-x:clip}
 .pl img{filter:grayscale(1);opacity:.7;transition:filter .2s,opacity .2s}
 .pl:hover img,.pl:focus-visible img{filter:none;opacity:1}
 .ym-player{display:block;width:100%;height:100px;border:0;border-radius:12px;background:var(--chip)}
+.local-listen{display:flex;flex-direction:column;gap:10px;min-width:0}
+.local-listen-label{font-size:15px;font-weight:800}
+.local-listen audio{display:block;width:100%;max-width:100%;height:54px}
+.audio-error{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
+.audio-error[hidden]{display:none}
 
 /* раздел «О певице» */
 .about{padding-top:96px;padding-bottom:24px;display:flex;flex-direction:column;gap:28px}
@@ -333,7 +338,7 @@ main{overflow-x:clip}
 .br-cs-b h3{margin:0;font-size:19px;line-height:1.3}
 .br-cs-b p{margin:0;color:var(--muted);font-weight:600;line-height:1.5}
 .br-cs-go{margin-top:auto;padding-top:6px;font-weight:800;color:var(--accent-text)}
-.collab{background:#C8102E;color:#fff;padding:72px 0 80px;scroll-margin-top:60px}
+.collab{background:#C8102E;color:#fff;padding:72px 0 80px}
 .cl-head{max-width:760px;margin-bottom:32px}
 .cl-title{margin:8px 0 14px;font-family:Unbounded,sans-serif;font-weight:900;font-size:clamp(30px,4vw,52px);line-height:1.05;text-transform:uppercase}
 .cl-lead{margin:0;font-size:18px;line-height:1.55;color:#FFE3E6}
