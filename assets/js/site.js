@@ -497,31 +497,6 @@
   });
 })();
 
-/* Собственный плеер: событие playing подтверждает начало воспроизведения. */
-(function () {
-  var players = document.querySelectorAll('audio[data-song]');
-  function goal(name, song) {
-    try { if (window.ym) ym(114138090, 'reachGoal', name, { song: song, player: 'site' }); } catch (e) {}
-    try { (window._tmr = window._tmr || []).push({ type: 'reachGoal', id: 3815746, goal: name }); } catch (e) {}
-  }
-  players.forEach(function (audio) {
-    var started = false, ended = false;
-    audio.addEventListener('play', function () {
-      players.forEach(function (other) { if (other !== audio && !other.paused) other.pause(); });
-    });
-    audio.addEventListener('playing', function () {
-      if (!started) { started = true; goal('audio_play', audio.getAttribute('data-song')); }
-    });
-    audio.addEventListener('ended', function () {
-      if (!ended && started) { ended = true; goal('audio_complete', audio.getAttribute('data-song')); }
-    });
-    audio.addEventListener('error', function () {
-      var note = audio.parentElement.querySelector('[data-audio-error]');
-      if (note) note.hidden = false;
-    });
-  });
-})();
-
 /* Клик по плееру Яндекс Музыки (iframe) → цель player_click */
 (function () {
   var over = null, sent = {};
