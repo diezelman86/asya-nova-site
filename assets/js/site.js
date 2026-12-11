@@ -397,7 +397,13 @@
     var s = S[cur.k], u = s.s || s.u, t = text(s), link;
     if (net === 'share') {
       if (navigator.share) { navigator.share({ title: 'АСЯ NOVA — ' + s.t, text: t, url: u }).then(unlock, function () {}); return; }
-      copyText(t + ' ' + u).then(function () { box.querySelector('.dl-main').textContent = 'Ссылка скопирована — отправьте её друзьям'; unlock(); });
+      copyText(t + ' ' + u).then(function () {
+        box.querySelector('.dl-main').textContent = 'Ссылка скопирована — отправьте её друзьям'; unlock();
+      }, function () {
+        var note = box.querySelector('.dl-note');
+        note.textContent = 'Не удалось скопировать ссылку. Используйте кнопку ВКонтакте, MAX или Telegram.';
+        note.hidden = false;
+      });
       return;
     }
     if (net === 'vk') {
@@ -415,9 +421,22 @@
     unlock();
   }
   function copyText(x) {
-    try { if (navigator.clipboard) return navigator.clipboard.writeText(x); } catch (e) {}
-    var a = document.createElement('textarea'); a.value = x; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select();
-    try { document.execCommand('copy'); } catch (e) {} a.remove(); return Promise.resolve();
+    function fallback() {
+      var a = document.createElement('textarea'), lastFocus = document.activeElement, copied = false;
+      a.value = x; a.readOnly = true;
+      a.style.position = 'fixed'; a.style.opacity = '0';
+      // Фон окна inert: поле для копирования должно оставаться внутри активного диалога.
+      var host = activeModal ? activeModal.querySelector('.dl-card') : document.body;
+      host.appendChild(a); a.focus({ preventScroll: true }); a.select(); a.setSelectionRange(0, x.length);
+      try { copied = document.execCommand('copy'); } catch (e) {}
+      a.remove();
+      if (lastFocus && lastFocus.isConnected) lastFocus.focus({ preventScroll: true });
+      return copied ? Promise.resolve() : Promise.reject(new Error('Clipboard unavailable'));
+    }
+    try {
+      if (navigator.clipboard) return Promise.resolve(navigator.clipboard.writeText(x)).catch(fallback);
+    } catch (e) {}
+    return fallback();
   }
   function unlock() { store('dl-ok-' + cur.k, '1'); refresh(); }
   document.addEventListener('click', function (e) {
@@ -437,9 +456,7 @@
   var C = { phone: '+79534151286', phoneView: '+7 953 415-12-86', tg: 'diezelman', vk: 'https://vk.me/club31319842', max: 'https://max.ru/u/f9LHodD0cOJ5S2-14DDen5gNBaiiB9LqZckwguthnryLwvFU8zgnq4HaRXQ' };
   var mbox = null, msg = '';
   function copy(t) {
-    try { if (navigator.clipboard) return navigator.clipboard.writeText(t); } catch (e) {}
-    var a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select();
-    try { document.execCommand('copy'); } catch (e) {} a.remove(); return Promise.resolve();
+    return copyText(t);
   }
   function buildM() {
     mbox = document.createElement('div'); mbox.className = 'dl-modal'; mbox.hidden = true;
@@ -491,6 +508,9 @@
         : b.classList.contains('m-max') ? (C.max ? 'Сообщение скопировано — вставьте его в чат MAX.' : 'Сообщение скопировано. Найдите в MAX номер ' + C.phoneView + ' и вставьте сообщение в чат.')
         : b.classList.contains('m-vk') ? 'Сообщение скопировано — вставьте его в чат ВКонтакте.'
         : b.classList.contains('m-label') ? 'Откроется почта с готовым письмом на song@uramusic.ru. Если почта не открылась — сообщение скопировано, отправьте его на этот адрес.' : 'Сообщение скопировано.';
+      h.hidden = false;
+    }, function () {
+      h.textContent = 'Не удалось скопировать сообщение. Скопируйте текст выше вручную и отправьте его в выбранный чат.';
       h.hidden = false;
     });
     if (b.classList.contains('m-max') && !C.max) e.preventDefault();
