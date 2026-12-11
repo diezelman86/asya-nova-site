@@ -1,0 +1,6 @@
+{
+  "name": "asya-nova-site-checks",
+  "private": true,
+  "scripts": { "test": "node --test *.cjs" },
+  "devDependencies": { "jsdom": "31.2.0" }
+}
