@@ -29,4 +29,5 @@
   <url><loc>https://asyanova.ru/media/foto/lyubimaya-mama/</loc><priority>0.5</priority></url>
   <url><loc>https://asyanova.ru/media/foto/promo/</loc><priority>0.5</priority></url>
   <url><loc>https://asyanova.ru/pesni-dlya-konkursov/novogodnie/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://asyanova.ru/komiks/novogodniy-perezvon/</loc><priority>0.8</priority></url>
 </urlset>
