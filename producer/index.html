@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Вход в кабинет продюсера — АСЯ NOVA</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100svh; display: grid; place-items: center; padding: 24px; background: #f7f2e7; color: #24211e; font: 1rem/1.5 system-ui, sans-serif; }
+    main { width: min(100%, 430px); background: #fffdf8; padding: clamp(24px, 6vw, 42px); border: 1px solid #e8dfd0; border-radius: 22px; box-shadow: 0 16px 48px #30271912; }
+    h1 { margin: 12px 0 24px; font-size: clamp(1.75rem, 5vw, 2.25rem); line-height: 1.15; }
+    a { color: #5b4929; text-underline-offset: .2em; }
+    label { display: grid; gap: 6px; margin-bottom: 16px; font-weight: 600; }
+    input, button { width: 100%; padding: 11px 14px; border-radius: 10px; font: inherit; }
+    input { border: 1px solid #9a8d7a; background: white; }
+    button { border: 0; background: #f2c65d; color: #24211e; font-weight: 700; cursor: pointer; }
+    :focus-visible { outline: 3px solid #765821; outline-offset: 3px; }
+    #login-error { color: #92352c; }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="/">← АСЯ NOVA</a>
+    <h1>Кабинет продюсера</h1>
+    <p id="login-error" role="alert" hidden></p>
+    <form method="post" action="https://diezelman86-website-manager-ai-c795.twc1.net/producer/site-login">
+      <label>Логин <input name="user" autocomplete="username" value="producer" maxlength="200" required></label>
+      <label>Пароль <input name="password" type="password" autocomplete="current-password" maxlength="1000" required></label>
+      <button type="submit">Войти</button>
+    </form>
+  </main>
+  <script>
+    const messages = new Map([
+      ['credentials', 'Проверьте логин и пароль.'],
+      ['rate', 'Слишком много попыток. Попробуйте позже.'],
+      ['unavailable', 'Кабинет временно недоступен. Попробуйте позже.']
+    ]);
+    const message = messages.get(new URLSearchParams(location.search).get('error'));
+    if (message) {
+      const alert = document.getElementById('login-error');
+      alert.textContent = message;
+      alert.hidden = false;
+    }
+  </script>
+</body>
+</html>
