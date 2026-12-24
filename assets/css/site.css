@@ -473,3 +473,19 @@ main{overflow-x:clip}
 .seo-text h3{font-size:20px;font-weight:800;margin:22px 0 8px}
 .seo-text ul{padding-left:22px;margin:0 0 14px}.seo-text li{margin-bottom:8px}
 .seo-text a{color:var(--accent);font-weight:700}
+
+/* Радиоротация «Новогодний перезвон» */
+#radio{scroll-margin-top:110px}
+.radio-actions{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:16px}
+.radio-actions .btn,.pr-radio-new .btn{white-space:normal;text-align:center;max-width:100%}
+.radio-secondary{font-weight:800;color:var(--accent-text)}
+.radio-tile-new{grid-column:1/-1;flex-direction:row;min-height:100px;gap:16px}
+.radio-tile-new .radio-logo{flex:0 0 70px;width:70px}
+.radio-tile-info{display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:left;min-width:0}
+.radio-tile-info .radio-name{color:#5c5c5c}
+.pr-radio-new{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;text-align:left;gap:18px;padding:20px}
+.pr-radio-new .radio-logo{flex:0 0 102px;width:102px;height:86px}
+.pr-radio-new-info{display:flex;flex:1 1 270px;min-width:0;flex-direction:column;gap:8px}
+.song-radio{padding:20px;display:flex;flex-direction:column;gap:12px}
+.song-radio .radio-actions{margin-top:0}
+@media(max-width:480px){.pr-radio-new{gap:12px}.pr-radio-new-info{flex:1 1 160px}.pr-radio-new .btn{width:100%}}
