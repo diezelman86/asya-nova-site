@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Медиа АСИ NOVA: видео, фото, комиксы, обои и тексты песен</title>
-<meta name="description" content="Концертные видео, фотоальбомы, комикс и бесплатные файлы для фанатов юной певицы АСЯ NOVA: обои на телефон, комикс в PDF, тексты песен.">
+<title>Медиа АСИ NOVA: видео, фото, комиксы, игры, обои и тексты песен</title>
+<meta name="description" content="Концертные видео, фотоальбомы, комиксы для чтения онлайн, игры и бесплатные файлы для фанатов юной певицы АСЯ NOVA: обои на телефон и тексты песен.">
 <link rel="canonical" href="https://asyanova.ru/media/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://asyanova.ru/media/">
-<meta property="og:title" content="Медиа АСИ NOVA: видео, фото, комиксы, обои и тексты песен"><meta property="og:description" content="Концертные видео, фотоальбомы, комикс и бесплатные файлы для фанатов юной певицы АСЯ NOVA: обои на телефон, комикс в PDF, тексты песен.">
+<meta property="og:title" content="Медиа АСИ NOVA: видео, фото, комиксы, игры, обои и тексты песен"><meta property="og:description" content="Концертные видео, фотоальбомы, комиксы для чтения онлайн, игры и бесплатные файлы для фанатов юной певицы АСЯ NOVA: обои на телефон и тексты песен.">
 <meta property="og:image" content="https://asyanova.ru/assets/img/og.jpg">
 <link rel="icon" type="image/png" href="/favicon.png">
 
@@ -33,6 +33,24 @@
 <script>var _tmr=window._tmr||(window._tmr=[]);_tmr.push({id:"3815746",type:"pageView",start:(new Date()).getTime()});(function(d,w,id){if(d.getElementById(id))return;var ts=d.createElement("script");ts.async=true;ts.id=id;ts.src="https://top-fwz1.mail.ru/js/code.js";var s=d.getElementsByTagName("script")[0];s.parentNode.insertBefore(ts,s);})(document,window,"tmr-code");</script>
 <noscript><div><img src="https://top-fwz1.mail.ru/counter?id=3815746;js=na" style="position:absolute;left:-9999px;" alt=""></div></noscript>
 <!-- /VK Pixel -->
+<style>
+/* Media cards: artwork is never cropped. Distinct comic/game collections. */
+.media-collection{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.media-collection .fn-tile{min-width:0}
+.media-comics .fn-tile{display:grid;grid-template-columns:minmax(0,43%) minmax(0,1fr);align-items:stretch}
+.media-comics .media-art{display:flex;align-items:flex-start;justify-content:center;padding:16px 0 16px 16px;background:transparent;min-width:0}
+.media-comics .media-art img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:contain;object-position:center;border-radius:12px;box-shadow:0 4px 14px #0002}
+.media-comics .fn-tile span{justify-content:flex-start;gap:10px;padding:16px clamp(14px,2vw,24px) 18px}
+.media-comics .media-desc{font-size:15px;line-height:1.55;margin:0;color:var(--muted)}
+.media-comics .fn-tile b,.media-games .fn-tile b{font-size:clamp(15px,1.5vw,20px);line-height:1.35;overflow-wrap:anywhere}
+.media-collection .media-action{font-size:15px;font-weight:800;color:var(--accent-text);margin-top:4px}
+.media-games .media-art{display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;overflow:hidden;margin:16px 16px 0;border-radius:12px;background:transparent}
+.media-games .media-art img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.media-games .media-art-fair,.media-games .media-art-holiday{background:transparent}
+.media-games .fn-tile span{padding:18px 20px;gap:8px}
+@media(max-width:760px){.media-collection{grid-template-columns:1fr}.media-comics .fn-tile{grid-template-columns:minmax(0,40%) minmax(0,1fr)}.media-comics .media-art{padding:12px 0 12px 12px}.media-comics .fn-tile span{padding:12px 14px}.media-comics .media-desc{font-size:14px}}
+@media(max-width:420px){.media-comics .fn-tile{grid-template-columns:1fr}.media-comics .media-art{padding:14px 14px 0}.media-comics .media-art img{width:min(100%,250px)}.media-comics .fn-tile span{padding:14px 18px 18px}}
+</style>
 </head>
 <body class="t-brand">
 <header class="site-header">
@@ -55,8 +73,8 @@
 <section class="band-red" style="background:#121212;color:#fff"><div class="wrap" style="padding-top:64px;padding-bottom:64px">
   <div class="eyebrow" style="color:#FFD7DC">Медиа</div>
   <h1 style="margin:12px 0 18px;font-family:Unbounded,sans-serif;font-weight:900;font-size:clamp(28px,3.8vw,54px);line-height:1.02;text-transform:uppercase">Видео и фото</h1>
-  <p style="margin:0;font-size:19px;line-height:1.55;color:#ddd;max-width:640px">Концертные видео, фотоальбомы, комиксы и бесплатные файлы для фанатов.</p>
-  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><a class="btn" style="background:#fff;color:#121212" href="#video">Видео</a><a class="btn" style="border-color:#fff;color:#fff" href="#foto">Фото</a><a class="btn" style="border-color:#fff;color:#fff" href="#komiks">Комиксы и игра</a><a class="btn" style="border-color:#fff;color:#fff" href="#skachat">Скачать</a></div>
+  <p style="margin:0;font-size:19px;line-height:1.55;color:#ddd;max-width:640px">Концертные видео, фотоальбомы, комиксы, игры и бесплатные файлы для фанатов.</p>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><a class="btn" style="background:#fff;color:#121212" href="#video">Видео</a><a class="btn" style="border-color:#fff;color:#fff" href="#foto">Фото</a><a class="btn" style="border-color:#fff;color:#fff" href="#komiks">Комиксы</a><a class="btn" style="border-color:#fff;color:#fff" href="#igry">Игры</a><a class="btn" style="border-color:#fff;color:#fff" href="#skachat">Скачать</a></div>
 </div></section>
 <main class="wrap">
   <section id="video" class="sec" aria-labelledby="md-v">
@@ -84,11 +102,29 @@
     <div class="md-albs"><a class="md-alb card" href="/media/foto/devitsa-krasavitsa/"><img src="/assets/img/dev_1826.jpg" alt="Девица-красавица" loading="lazy"><span><b>Девица-красавица</b><small>13 фото</small></span></a><a class="md-alb card" href="/media/foto/gory-sinie/"><img src="/assets/img/gory_8604.jpg" alt="Горы синие" loading="lazy"><span><b>Горы синие</b><small>10 фото</small></span></a><a class="md-alb card" href="/media/foto/starye-igrushki/"><img src="/assets/img/igr_7041.jpg" alt="Старые игрушки у камина" loading="lazy"><span><b>Старые игрушки у камина</b><small>10 фото</small></span></a><a class="md-alb card" href="/media/foto/takoe-kino/"><img src="/assets/img/kino_1984.jpg" alt="Такое кино" loading="lazy"><span><b>Такое кино</b><small>10 фото</small></span></a><a class="md-alb card" href="/media/foto/gorod/"><img src="/assets/img/gorod_8440.jpg" alt="Город на левом берегу" loading="lazy"><span><b>Город на левом берегу</b><small>10 фото</small></span></a><a class="md-alb card" href="/media/foto/lyubimaya-mama/"><img src="/assets/img/mama_1107.jpg" alt="Любимая мама" loading="lazy"><span><b>Любимая мама</b><small>7 фото</small></span></a><a class="md-alb card" href="/media/foto/promo/"><img src="/assets/img/main_1993.jpg" alt="Промо-фотосессия" loading="lazy"><span><b>Промо-фотосессия</b><small>5 фото</small></span></a></div>
   </section>
   <section id="komiks" class="sec" aria-labelledby="md-k">
-    <h2 id="md-k" class="h-display h2">Комиксы и игра</h2>
-    <div class="fn-tiles"><a class="fn-tile card" href="/komiks/novogodniy-perezvon/"><img src="/assets/comics/perezvon/01.jpg" alt="Комикс «Тайна новогоднего перезвона»" loading="lazy"><span><b>Комикс «Тайна новогоднего перезвона»</b><small>Новый выпуск · Читать онлайн</small></span></a>
-      <a class="fn-tile card" href="/komiks/#reader"><img src="/assets/img/c_01.jpg" alt="Комикс «Девица-красавица»" loading="lazy"><span><b>Комикс «Девица-красавица»</b><small>Читать онлайн</small></span></a>
-      <a class="fn-tile card" href="https://vk.ru/app54835318_-31319842" target="_blank" rel="noopener"><img src="/assets/img/h_game-poster.jpg" alt="Игра «Весёлая ярмарка»" loading="lazy"><span><b>Игра «Весёлая ярмарка»</b><small>Мини-игра по мотивам песни и комикса во ВКонтакте</small></span></a>
-      <a class="fn-tile card" href="/igra/novogodniy-perezvon/"><img src="/igra/novogodniy-perezvon/assets/comic-01.webp" alt="Тайна волшебных колокольчиков" loading="lazy"><span><b>Игра «Тайна волшебных колокольчиков»</b><small>Семь новогодних мини-игр с героями комикса и открытками-предсказаниями</small></span></a>
+    <h2 id="md-k" class="h-display h2">Комиксы</h2>
+    <div class="media-collection media-comics">
+      <a class="fn-tile card" href="/komiks/novogodniy-perezvon/#reader">
+        <div class="media-art"><img src="/assets/comics/perezvon/01.jpg" alt="Полная обложка комикса «Тайна новогоднего перезвона»" loading="lazy" width="1296" height="1944"></div>
+        <span><b>Тайна новогоднего перезвона</b><small>21 страница · Новогодняя история</small><p class="media-desc">Песня стала зимней сказкой! Ася, три волшебных колокольчика и друзья из Лесной студии отправляются в музыкальное путешествие.</p><strong class="media-action">Читать онлайн →</strong></span>
+      </a>
+      <a class="fn-tile card" href="/komiks/#reader">
+        <div class="media-art"><img src="/assets/img/c_01.jpg" alt="Полная обложка комикса «Девицы-красавицы. Лавка, где продают всё»" loading="lazy" width="1000" height="1500"></div>
+        <span><b>Девицы-красавицы</b><small>Лавка, где продают всё · 19 страниц</small><p class="media-desc">По дороге на выступление Ася и Женя находят загадочную лавку купца Златобрюха, который готов купить даже улыбку. Что окажется дороже золота?</p><strong class="media-action">Читать онлайн →</strong></span>
+      </a>
+    </div>
+  </section>
+  <section id="igry" class="sec" aria-labelledby="md-g">
+    <h2 id="md-g" class="h-display h2">Игры</h2>
+    <div class="media-collection media-games">
+      <a class="fn-tile card" href="https://vk.ru/app54835318_-31319842" target="_blank" rel="noopener">
+        <div class="media-art media-art-fair"><img src="/assets/img/h_game-poster.jpg" alt="Полная обложка игры «Весёлая ярмарка»" loading="lazy" width="1100" height="1100"></div>
+        <span><b>Весёлая ярмарка</b><small>Мини-игра по мотивам песни и комикса во ВКонтакте</small><strong class="media-action">Играть в VK ↗</strong></span>
+      </a>
+      <a class="fn-tile card" href="/igra/novogodniy-perezvon/">
+        <div class="media-art media-art-holiday"><img src="/igra/novogodniy-perezvon/assets/game-cover-square.jpg" alt="Полная обложка игры «Тайна волшебных колокольчиков»" loading="lazy" width="1100" height="1100"></div>
+        <span><b>Тайна волшебных колокольчиков</b><small>Семь новогодних мини-игр с героями комикса и открытками-предсказаниями</small><strong class="media-action">Играть онлайн →</strong></span>
+      </a>
     </div>
   </section>
   <section id="skachat" class="sec" aria-labelledby="md-d">
@@ -96,8 +132,6 @@
     <h3 class="fn-h3" style="margin-top:0">Обои на телефон</h3>
     <p class="pr-lead" style="margin-top:0">Нажмите на картинку, чтобы скачать в полном размере (1080×1920).</p>
     <div class="fn-walls"><a class="fn-wall" href="/files/fans/oboi-novogodniy-perezvon.jpg" download="asya-nova-oboi-novogodniy-perezvon.jpg" data-fan="oboi-novogodniy-perezvon"><img src="/assets/fans/oboi-novogodniy-perezvon.jpg" alt="Обои на телефон: Новогодний перезвон" loading="lazy" width="270" height="480"><span>Скачать</span></a><a class="fn-wall" href="/files/fans/oboi-asya-1.jpg" download="asya-nova-oboi-asya-1.jpg" data-fan="oboi-asya-1"><img src="/assets/fans/oboi-asya-1.jpg" alt="Обои на телефон: АСЯ NOVA" loading="lazy" width="270" height="480"><span>Скачать</span></a><a class="fn-wall" href="/files/fans/oboi-asya-2.jpg" download="asya-nova-oboi-asya-2.jpg" data-fan="oboi-asya-2"><img src="/assets/fans/oboi-asya-2.jpg" alt="Обои на телефон: АСЯ NOVA" loading="lazy" width="270" height="480"><span>Скачать</span></a><a class="fn-wall" href="/files/fans/oboi-asya-3.jpg" download="asya-nova-oboi-asya-3.jpg" data-fan="oboi-asya-3"><img src="/assets/fans/oboi-asya-3.jpg" alt="Обои на телефон: АСЯ NOVA" loading="lazy" width="270" height="480"><span>Скачать</span></a><a class="fn-wall" href="/files/fans/oboi-devitsa-krasavitsa.jpg" download="asya-nova-oboi-devitsa-krasavitsa.jpg" data-fan="oboi-devitsa-krasavitsa"><img src="/assets/fans/oboi-devitsa-krasavitsa.jpg" alt="Обои на телефон: Девица-красавица" loading="lazy" width="270" height="480"><span>Скачать</span></a><a class="fn-wall" href="/files/fans/oboi-gory-sinie.jpg" download="asya-nova-oboi-gory-sinie.jpg" data-fan="oboi-gory-sinie"><img src="/assets/fans/oboi-gory-sinie.jpg" alt="Обои на телефон: Горы синие" loading="lazy" width="270" height="480"><span>Скачать</span></a><a class="fn-wall" href="/files/fans/oboi-starye-igrushki.jpg" download="asya-nova-oboi-starye-igrushki.jpg" data-fan="oboi-starye-igrushki"><img src="/assets/fans/oboi-starye-igrushki.jpg" alt="Обои на телефон: Старые игрушки у камина" loading="lazy" width="270" height="480"><span>Скачать</span></a></div>
-    <h3 class="fn-h3">Комиксы в PDF</h3><a class="fn-file fn-big card" href="/komiks/novogodniy-perezvon/#download"><img src="/assets/comics/perezvon/01.jpg" alt="" loading="lazy"><span><b>Комикс «Тайна новогоднего перезвона»</b><small>Все 21 страница · Оригинальный PDF · 30,5 МБ</small></span><i>↓</i></a>
-    <a class="fn-file fn-big card" href="/files/fans/komiks-devitsa-krasavitsa.pdf" download data-fan="komiks-pdf"><img src="/assets/img/c_01.jpg" alt="" loading="lazy"><span><b>Комикс «Девица-красавица»</b><small>Все 19 страниц в одном файле — читать и распечатывать · PDF · 8,9 МБ</small></span><i>↓</i></a>
     <h3 class="fn-h3">Тексты песен для печати</h3>
     <p class="pr-lead" style="margin-top:0">Для репетиций, караоке и вокальных занятий. Минусовки — на страницах песен.</p>
     <div class="fn-files"><a class="fn-file card" href="/files/fans/tekst-novogodniy-perezvon.pdf" download data-fan="tekst-novogodniy-perezvon"><img src="/assets/img/cover_novogodniy.jpg" alt="" loading="lazy"><span><b>Новогодний перезвон</b><small>PDF · 274 КБ</small></span><i>↓</i></a><a class="fn-file card" href="/files/fans/tekst-devitsa-krasavitsa.pdf" download data-fan="tekst-devitsa-krasavitsa"><img src="/assets/img/cover_devica.jpg" alt="" loading="lazy"><span><b>Девица-красавица</b><small>PDF · 180 КБ</small></span><i>↓</i></a><a class="fn-file card" href="/files/fans/tekst-lyubimaya-mama.pdf" download data-fan="tekst-lyubimaya-mama"><img src="/assets/img/cover_mama.jpg" alt="" loading="lazy"><span><b>Любимая мама</b><small>PDF · 203 КБ</small></span><i>↓</i></a><a class="fn-file card" href="/files/fans/tekst-starye-igrushki-u-kamina.pdf" download data-fan="tekst-starye-igrushki-u-kamina"><img src="/assets/img/cover_igrushki.jpg" alt="" loading="lazy"><span><b>Старые игрушки у камина</b><small>PDF · 223 КБ</small></span><i>↓</i></a><a class="fn-file card" href="/files/fans/tekst-gory-sinie.pdf" download data-fan="tekst-gory-sinie"><img src="/assets/img/cover_gory.jpg" alt="" loading="lazy"><span><b>Горы синие</b><small>PDF · 228 КБ</small></span><i>↓</i></a><a class="fn-file card" href="/files/fans/tekst-takoe-kino.pdf" download data-fan="tekst-takoe-kino"><img src="/assets/img/cover_kino.jpg" alt="" loading="lazy"><span><b>Такое кино</b><small>PDF · 262 КБ</small></span><i>↓</i></a><a class="fn-file card" href="/files/fans/tekst-gorod-na-levom-beregu.pdf" download data-fan="tekst-gorod-na-levom-beregu"><img src="/assets/img/cover_gorod.jpg" alt="" loading="lazy"><span><b>Город на левом берегу</b><small>PDF · 247 КБ</small></span><i>↓</i></a></div>
