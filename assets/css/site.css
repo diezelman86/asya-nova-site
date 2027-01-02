@@ -479,3 +479,5 @@ main{overflow-x:clip}
 .song-organizer-card .h-display{font-size:clamp(24px,3vw,30px)}
 .song-organizer-card .muted{font-size:15px}
 @media (max-width:760px){.tile.song-organizer-card{padding:22px}}
+
+@media (max-width:336px){.tiles:has(> .song-organizer-card){grid-template-columns:minmax(0,1fr)}}
