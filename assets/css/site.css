@@ -473,3 +473,9 @@ main{overflow-x:clip}
 .seo-text h3{font-size:20px;font-weight:800;margin:22px 0 8px}
 .seo-text ul{padding-left:22px;margin:0 0 14px}.seo-text li{margin-bottom:8px}
 .seo-text a{color:var(--accent);font-weight:700}
+
+/* Song-page organizer links: align copy at the top; let the grid stretch only alongside media. */
+.tile.song-organizer-card{color:var(--ink);display:flex;flex-direction:column;justify-content:flex-start;gap:10px;padding:28px;min-height:0}
+.song-organizer-card .h-display{font-size:clamp(24px,3vw,30px)}
+.song-organizer-card .muted{font-size:15px}
+@media (max-width:760px){.tile.song-organizer-card{padding:22px}}
